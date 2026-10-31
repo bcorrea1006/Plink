@@ -34,7 +34,7 @@ export function PianoOverview({ piano }: PianoOverviewProps) {
   }
 
   return (
-    <div className='p-4 pr-20'>
+    <div>
       <img /> { /** TODO: add actual images from DB **/}
       <h2>
         <b>Rating: </b>
