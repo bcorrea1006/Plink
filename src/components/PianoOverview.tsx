@@ -14,6 +14,10 @@ export function PianoOverview({ piano }: PianoOverviewProps) {
     return arr.reduce((sum, num) => sum + num, 0) / arr.length;
   }
 
+  const getPercentReviews = (part: number) => {
+    return ((part / piano.reviews.length) * 100).toFixed(1);
+  }
+
   function getMostCommonAccess(accessTypes: string[]) {
     const counts = new Map<string, number>();
 
@@ -29,7 +33,7 @@ export function PianoOverview({ piano }: PianoOverviewProps) {
 
     return {
       types,
-      numVotes: max
+      numVotes: max // the # ppl who voted for that type
     };
   }
 
@@ -50,11 +54,11 @@ export function PianoOverview({ piano }: PianoOverviewProps) {
           majorityAccess.types.length === 1 ? majorityAccess.types :
           'Tied between ' + majorityAccess.types.join(' and ')
         } according to most users
-        { ' (' + majorityAccess.numVotes + ')' }
+        { ' (' + getPercentReviews(majorityAccess.numVotes) + '%)' }
       </h2>
       <h2>
         <b>Distance: </b>
-        TODO: ADD THIS LATER
+        FEATURE COMING SOON!
       </h2>
       <button
         className='block w-1/2 mx-auto my-4 bg-blue-500 text-white
