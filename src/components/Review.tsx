@@ -1,4 +1,5 @@
 import type { Review } from "../types/review";
+import { UserBanner } from "./UserBanner";
 
 interface ReviewProps {
   review: Review;
@@ -7,7 +8,14 @@ interface ReviewProps {
 export function Review({ review }: ReviewProps) {
   return (
     <div className='flex flex-col p-2'>
-      <div> {review.username} </div>
+      {/* Consider adding a userCard */}
+      <UserBanner
+        profilePicture={review.profilePicture}
+        username={review.username}
+        timestamp={review.createdAt}/>
+      <div>
+        <div> {review.username} </div>
+      </div>
       <div> {review.notes} </div>
       <div> {review.createdAt} </div>
     </div>

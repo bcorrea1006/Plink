@@ -83,22 +83,6 @@ export const pianos: PianoDetail[]  = [
         createdAt: '2026-10-07T09:15:00Z'
       },
       {
-        id: '4',
-        pianoID: '3',
-        userID: '1',
-        username: 'Art Tatum',
-        profilePicture: '',
-        rating: 3.5,
-        tuning: 82,
-        access: 'public',
-        notes: 'Pretty good piano',
-        images: [
-          'https://godly-piano.png',
-          'https://img2.jpg-or-something'
-        ],
-        createdAt: '2026-10-01T14:30:00Z'
-      },
-      {
         id: '5',
         pianoID: '3',
         userID: '2',
@@ -108,22 +92,6 @@ export const pianos: PianoDetail[]  = [
         tuning: 75,
         access: 'restricted',
         notes: 'This piano saved my life.',
-        images: [
-          'https://godly-piano.png',
-          'https://img2.jpg-or-something'
-        ],
-        createdAt: '2026-10-12T18:45:00Z'
-      },
-      {
-        id: '6',
-        pianoID: '3',
-        userID: '4',
-        username: 'Ryo Fukui',
-        profilePicture: '',
-        rating: 3,
-        tuning: 70,
-        access: 'restricted',
-        notes: 'カールだよ。何と言えばいいかな。',
         images: [
           'https://godly-piano.png',
           'https://img2.jpg-or-something'
@@ -147,6 +115,22 @@ export const pianos: PianoDetail[]  = [
         createdAt: '2026-10-12T18:45:00Z'
       },
       {
+        id: '6',
+        pianoID: '3',
+        userID: '4',
+        username: 'Ryo Fukui',
+        profilePicture: '',
+        rating: 3,
+        tuning: 70,
+        access: 'restricted',
+        notes: 'カールだよ。何と言えばいいかな。',
+        images: [
+          'https://godly-piano.png',
+          'https://img2.jpg-or-something'
+        ],
+        createdAt: '2026-10-12T18:45:00Z'
+      },
+      {
         id: '8',
         pianoID: '3',
         userID: '6',
@@ -161,6 +145,25 @@ export const pianos: PianoDetail[]  = [
           'https://img2.jpg-or-something'
         ],
         createdAt: '2026-10-12T18:45:00Z'
+      },
+      {
+        id: '4',
+        pianoID: '3',
+        userID: '1',
+        username: 'Art Tatum',
+        profilePicture: '',
+        rating: 3.5,
+        tuning: 82,
+        access: 'public',
+        notes: 'Pretty good piano. I met a little old woman while playing ' +
+        ' and she told me that this piano has a dark history. Apparently the ' +
+        ' guy that made the piano went mad and burned down his whole shop. ' +
+        ' Only this piano survived for some strange reason... Oh well!!',
+        images: [
+          'https://godly-piano.png',
+          'https://img2.jpg-or-something'
+        ],
+        createdAt: '2026-10-01T14:30:00Z'
       },
     ]
   },
