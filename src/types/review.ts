@@ -14,5 +14,5 @@ export type Review = {
   // number if DB expects Epoch Milliseconds
   // string if it expects ISO-8601 strings
   // (most likely ISO6801 bc human readable)
-  createdAt: number | string;
+  createdAt: string;
 }

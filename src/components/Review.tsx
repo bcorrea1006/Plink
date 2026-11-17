@@ -7,7 +7,7 @@ interface ReviewProps {
 
 export function Review({ review }: ReviewProps) {
   return (
-    <div className='flex flex-col p-2'>
+    <div className='flex flex-col p-2 border border-red-500'>
       {/* Consider adding a userCard */}
       <UserBanner
         profilePicture={review.profilePicture}
