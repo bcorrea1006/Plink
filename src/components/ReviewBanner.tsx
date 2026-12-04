@@ -1,12 +1,37 @@
+import { useEffect } from 'react';
 import BlankUserIcon from '../assets/blank-user.svg';
 
-interface UserBannerProps {
+interface ReviewBannerProps {
   profilePicture: string | null;
   username: string;
   timestamp: string;
 }
 
-export function UserBanner({ profilePicture, username, timestamp}: UserBannerProps) {
+function isoToString(isoString: string) {
+  const date = new Date(isoString);
+  const readable = date.toLocaleString(undefined, {
+    dateStyle: 'medium',
+  })
+  return readable;
+}
+
+function refreshAllTimestamps() {
+  return 0;
+}
+
+export function ReviewBanner({ profilePicture, username, timestamp}: ReviewBannerProps) {
+  // TODO: Add useEffect hook for refreshing the time stamps
+  useEffect(() => {
+    const interval = setInterval(() => {
+      console.log('refreshing timestamp');
+    }, 30000);
+
+    return () => {
+      clearInterval(interval);
+    }
+  }, []);
+
+  // TODO: Add useRef hook for referencing all the <time> elements (timestamps)
 
   const getTimeSincePost = (createdAt: string) => {
     const MIN = 60;
@@ -46,6 +71,32 @@ export function UserBanner({ profilePicture, username, timestamp}: UserBannerPro
     }
   }
 
+  const rtf = new Intl.RelativeTimeFormat(navigator.language, {
+    numeric: 'auto',
+    style: 'long',
+  })
+
+  function formatRelative(date: Date) {
+    const diffMS = date.getTime() - Date.now();
+    const diffSec = Math.round(diffMS / 1000);
+    const absSec = Math.abs(diffSec);
+
+    if (absSec < 60) return rtf.format(diffSec, 'second');
+    if (absSec < 3600) return rtf.format(Math.round(diffSec / 60), 'minute');
+    if (absSec < 86400) return rtf.format(Math.round(diffSec / 3600), 'hour');
+    if (absSec < 2592000) return rtf.format(Math.round(diffSec / 86400), 'day');
+    if (absSec < 31536000) return rtf.format(Math.round(diffSec / 2592000), 'month');
+    return rtf.format(Math.round(diffSec / 31536000), 'year');
+  }
+
+  function refreshAllTimestamps() {
+    document.querySelectorAll('time.relative-time').forEach((el) => {
+      const iso = el.getAttribute('dateTime');
+      if (!iso) return;
+      el.textContent = formatRelative(new Date(iso));
+    });
+  }
+
   return (
     <div className='flex w-full gap-x-3 border p-1 items-end font-medium'>
       <button className='cursor-pointer'>
@@ -58,7 +109,10 @@ export function UserBanner({ profilePicture, username, timestamp}: UserBannerPro
       <button className='cursor-pointer hover:underline'>
         { username }
       </button>
-      <p className='font-light'> { getTimeSincePost(timestamp) } </p>
+      {/* <p className='font-light'> { getTimeSincePost(timestamp) } </p> */}
+      <time dateTime={timestamp} className='relative-time'>
+        { isoToString(timestamp) }
+      </time>
     </div>
   )
 }
