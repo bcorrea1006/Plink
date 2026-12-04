@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect} from 'react';
 import BlankUserIcon from '../assets/blank-user.svg';
+import { input } from 'motion/react-client';
 
 interface ReviewBannerProps {
   profilePicture: string | null;
@@ -20,6 +21,16 @@ function refreshAllTimestamps() {
 }
 
 export function ReviewBanner({ profilePicture, username, timestamp}: ReviewBannerProps) {
+  /**
+   * TODO: Move timestamp logic up a level to whatever component owns Reviews (PianoPanel?)
+   *  Parent calculates Date.now(), then passes that to the child so it can
+   *  display its relative "time ago"
+   *  This way, useRef isn't needed at all and only need a useEffect to send a
+   *  new "now" prop every 30 seconds triggering a re-render of every Review
+   * 
+   * Note: if > 2 levels of prop drilling consider useContext hook instead
+   */
+
   // TODO: Add useEffect hook for refreshing the time stamps
   useEffect(() => {
     const interval = setInterval(() => {
@@ -30,8 +41,6 @@ export function ReviewBanner({ profilePicture, username, timestamp}: ReviewBanne
       clearInterval(interval);
     }
   }, []);
-
-  // TODO: Add useRef hook for referencing all the <time> elements (timestamps)
 
   const getTimeSincePost = (createdAt: string) => {
     const MIN = 60;
