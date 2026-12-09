@@ -1,7 +1,7 @@
 import type { PianoDetail } from '../types/piano';
 import { motion, type HTMLMotionProps } from 'motion/react';
 import { PianoOverview } from './PianoOverview';
-import { Review } from './Review';
+import { ReviewList } from './ReviewList';
 
 interface PianoPanelProps extends HTMLMotionProps<'div'> {
   isOpen: boolean;
@@ -37,7 +37,7 @@ export function PianoPanel({
         {/* Overview and Reviews section */}
         <div className='p-4 pr-20'>
           <PianoOverview piano={piano} />
-          {piano.reviews.map((review) => ( <Review review={review}/> ))}
+          <ReviewList piano={piano} />
         </div>
 
       </div>
