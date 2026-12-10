@@ -80,7 +80,7 @@ export const pianos: PianoDetail[]  = [
           'https://godly-piano.png',
           'https://img2.jpg-or-something'
         ],
-        createdAt: '2026-11-11T09:15:00Z'
+        createdAt: '2026-12-10T08:24:00-08:00'
       },
       {
         id: '5',
@@ -163,7 +163,7 @@ export const pianos: PianoDetail[]  = [
           'https://godly-piano.png',
           'https://img2.jpg-or-something'
         ],
-        createdAt: '2026-11-10T01:45:58+00:00'
+        createdAt: '2025-11-10T01:45:58+00:00'
       },
     ]
   },
