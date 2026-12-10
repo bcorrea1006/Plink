@@ -38,8 +38,9 @@ export function PianoOverview({ piano }: PianoOverviewProps) {
   }
 
   return (
-    <div>
+    <div className='border-b'>
       <img /> { /** TODO: add actual images from DB **/}
+      <p className='text-2xl text-center font-bold mb-1 border-b'> Average Ratings </p>
       <h2>
         <b>Rating: </b>
         { getAverage(ratings).toFixed(2) + ' (' + ratings.length + ')' }
