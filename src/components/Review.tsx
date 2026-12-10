@@ -8,18 +8,19 @@ interface ReviewProps {
 
 export function Review({ now, review }: ReviewProps) {
   return (
-    <div className='flex flex-col p-2 border border-red-500'>
+    <div className='flex flex-col p-1 my-2 border'>
       {/* Consider adding a userCard */}
       <ReviewBanner
         now={now}
         profilePicture={review.profilePicture}
         username={review.username}
         timestamp={review.createdAt}/>
-      <div>
-        <div> {review.username} </div>
+      <div className='flex flex-col'>
+        <div> <b>rating: </b>({review.rating} / 5)</div>
+        <div> <b>tuning: </b>{review.tuning}% </div>
+        <div> <b>access: </b>{review.access} </div>
+        <div className='mt-1'> {review.notes} </div>
       </div>
-      <div> {review.notes} </div>
-      <div> {review.createdAt} </div>
     </div>
   );
 }

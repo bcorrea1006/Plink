@@ -28,10 +28,10 @@ export function ReviewBanner({ now, profilePicture, username, timestamp}: Review
   }
 
   return (
-    <div className='flex w-full gap-x-3 border p-1 items-end font-medium'>
+    <div className='flex w-full gap-x-3 p-1 mb-1 items-end font-medium border-b'>
       <button className='cursor-pointer'>
         <img
-          className="w-8 h-8 rounded-full bg-gray-200"
+          className='w-8 h-8 rounded-full bg-gray-200 border'
           src={ profilePicture ? profilePicture : BlankUserIcon}
           alt='user profile picture'
         />

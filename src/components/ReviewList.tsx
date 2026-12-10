@@ -19,7 +19,7 @@ export function ReviewList({piano}: ReviewListProps) {
 
   return (
     <div>
-      { piano.reviews.map((review) => <Review now={now} review={review} />) }
+      { piano.reviews.map((review) => <Review key={review.id} now={now} review={review} />) }
     </div>
   )
 }
