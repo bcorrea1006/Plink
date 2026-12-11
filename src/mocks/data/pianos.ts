@@ -20,7 +20,7 @@ export const pianos: PianoDetail[]  = [
         images: [
           'https://tree-dither-big.jpg' // images
         ],
-        createdAt: '2026-11-11T00:37:23+00:00Z'
+        createdAt: '2026-11-11T00:37:23Z'
       },
       {
         id: '9',                  // Review id
