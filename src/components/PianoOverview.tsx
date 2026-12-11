@@ -38,7 +38,7 @@ export function PianoOverview({ piano }: PianoOverviewProps) {
   }
 
   return (
-    <div className='border-b'>
+    <div className='border-b pb-3'>
       <img /> { /** TODO: add actual images from DB **/}
       <p className='text-2xl text-center font-bold mb-1 border-b'> Average Ratings </p>
       <h2>
@@ -57,14 +57,17 @@ export function PianoOverview({ piano }: PianoOverviewProps) {
         } according to most users
         { ' (' + getPercentReviews(majorityAccess.numVotes) + '%)' }
       </h2>
-      <h2>
+      {/**
+       * TODO: ADD DISTANCE FEATURE AND PATHFINDING AS STRETCH GOALS
+       */}
+      {/* <h2>
         <b>Distance: </b>
-        FEATURE COMING SOON!
+        ~[distance] miles
       </h2>
       <button
         className='block w-1/2 mx-auto my-4 bg-blue-500 text-white
         font-medium py-2 rounded hover:bg-blue-600 transition'
-      > Directions </button>
+      > Directions </button> */}
     </div>
   )
 }

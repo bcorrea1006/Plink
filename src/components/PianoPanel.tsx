@@ -28,7 +28,7 @@ export function PianoPanel({
       <div className='flex flex-col'>
         {/* Top banner */}
         <div className='p-4 pr-20 border-b flex justify-between items-baseline'>
-          <h2 className='text-lg font-bold'>{ piano.name }</h2>
+          <h1 className='font-bold'>{ piano.name }</h1>
           <button onClick={onClose} className='text-gray-500 hover:text-black'>
             ✕
           </button>
