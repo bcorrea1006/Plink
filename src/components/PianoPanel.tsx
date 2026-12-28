@@ -20,26 +20,24 @@ export function PianoPanel({
   return (
     <motion.div {...motionProps}
       className={`
-        fixed top-0 right-0 h-full w-100 shadow-xl z-1000
+        fixed top-0 right-0 h-full w-100 border-2 z-1000 flex flex-col cursor-auto
         ${isLight ? 'bg-white text-black' : 'bg-[#2c2c2c] text-white'}
       `}
       onClick={(e) => e.stopPropagation()}
     >
-      <div className='flex flex-col'>
-        {/* Top banner */}
-        <div className='p-4 pr-20 border-b flex justify-between items-baseline'>
-          <h1 className='font-bold'>{ piano.name }</h1>
-          <button onClick={onClose} className='text-gray-500 hover:text-black'>
-            ✕
-          </button>
-        </div>
+      {/* Top banner */}
+      <div className='p-4 pr-20 border-b flex shrink-0
+        justify-between items-baseline'>
+        <h1 className='font-bold'>{ piano.name }</h1>
+        <button onClick={onClose} className='text-gray-500 hover:text-black'>
+          ✕
+        </button>
+      </div>
 
-        {/* Overview and Reviews section */}
-        <div className='p-4 pr-20'>
-          <PianoOverview piano={piano} />
-          <ReviewList piano={piano} />
-        </div>
-
+      {/* Overview and Reviews section */}
+      <div className='p-4 pr-20 flex flex-col min-h-0'>
+        <PianoOverview piano={piano} />
+        <ReviewList piano={piano} />
       </div>
     </motion.div>
   );

@@ -18,7 +18,12 @@ export function ReviewList({piano}: ReviewListProps) {
   }, []);
 
   return (
-    <div>
+    <div className='flex flex-col flex-1 overflow-y-auto'
+    onWheel={(e) => {
+      console.log('event target: ', e.target);
+      console.log('event current target', e.currentTarget);
+      e.stopPropagation();
+    }}>
       { piano.reviews.map((review) => <Review key={review.id} now={now} review={review} />) }
     </div>
   )

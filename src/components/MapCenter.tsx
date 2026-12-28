@@ -1,7 +1,8 @@
 // External libraries
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useCallback, useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
-import { motion, AnimatePresence } from 'motion/react';
+import { DomEvent } from 'leaflet';
+import { AnimatePresence } from 'motion/react';
 // Side effects
 import 'leaflet/dist/leaflet.css';
 // Local components
@@ -37,11 +38,19 @@ export function MapCenter({
   setIsPlacing,
   confirmPlacement,
 }: MapCenterProps) {
-  useEffect(() => {
-    console.log(pianos);
+  const [isOpen, setIsOpen] = useState(false);
+  const { isLight } = useContext(ThemeContext);
 
-    // TODO: consider rendering map first then gathering location
-    // Fetch initial location
+  // Disable map scrolling and dragging when hovering piano panel
+  const panelRef = useCallback((el: HTMLDivElement | null) => {
+    if (!el) return;
+
+    DomEvent.disableScrollPropagation(el);
+    DomEvent.disableClickPropagation(el);
+  }, []);
+
+  // Render map centerd on user's current location
+  useEffect(() => {
     if ('geolocation' in navigator) {
       navigator.geolocation.getCurrentPosition(
         (pos) => {
@@ -63,8 +72,6 @@ export function MapCenter({
       setPosition([47.6061, -122.3328]); // Default to Seattle
     }
   }, []);
-  const [isOpen, setIsOpen] = useState(false);
-  const { isLight } = useContext(ThemeContext);
 
   return (
     <div className='h-full w-full relative z-0'>
@@ -83,7 +90,7 @@ export function MapCenter({
       {position ? (
         <MapContainer
           center={position}
-          zoom={13}
+          zoom={8}
           className='h-full w-full z-10'
         >
           {isPlacing && (
@@ -133,6 +140,7 @@ export function MapCenter({
           <AnimatePresence>
             { selectedPiano && (
               <PianoPanel
+                ref={panelRef}
                 isOpen={isOpen}
                 onClose={() => {
                   setIsOpen(false);
