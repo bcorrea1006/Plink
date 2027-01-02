@@ -13,7 +13,7 @@ export default function AddButton({
     <button
       onClick={onTogglePlacement}
       className={`
-              pointer-events-auto absolute bottom-6 right-6 z-100
+              pointer-events-auto absolute bottom-6 right-6 z-401
             text-black text-2xl hover:text-white font-bold border
               rounded-full w-14 aspect-square flex items-center justify-center
               shadow-lg transition bg-green-400 hover:bg-green-700`}

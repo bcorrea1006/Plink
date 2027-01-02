@@ -20,7 +20,7 @@ export function PianoPanel({
   return (
     <motion.div {...motionProps}
       className={`
-        fixed top-0 right-0 h-full w-100 border-2 z-1000 flex flex-col cursor-auto
+        absolute top-0 right-0 h-full w-100 border-2 z-400 flex flex-col cursor-auto
         ${isLight ? 'bg-white text-black' : 'bg-[#2c2c2c] text-white'}
       `}
       onClick={(e) => e.stopPropagation()}

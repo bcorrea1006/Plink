@@ -86,7 +86,7 @@ function App() {
             location={pianoDraft.location}
             addPiano={addPiano}
           />}
-        <div className='absolute top-4 left-20 z-25'>
+        <div className='absolute top-4 left-20 z-1'>
           <ThemeToggle
             isLight={isLight}
             onToggle={() => setIsLight((prev) => !prev)}

@@ -75,24 +75,28 @@ export function MapCenter({
 
   return (
     <div className='h-full w-full relative z-0'>
-      {isPlacing ? (
-        <CancelButton
-          onCancel={() => setIsPlacing((prev) => !prev)}
-          className='absolute bottom-6 right-6 z-100 w-14'
-        />
-       ) : (
-        <AddButton
-          isPlacing={isPlacing}
-          onTogglePlacement={() => setIsPlacing((prev) => !prev)}
-        />
-       )
-      }
+
+
       {position ? (
         <MapContainer
           center={position}
-          zoom={8}
-          className='h-full w-full z-10'
+          zoom={13}
+          className='relative h-full w-full'
         >
+          {/* Add Piano marker button */}
+          {isPlacing ? (
+            <CancelButton
+              onCancel={() => setIsPlacing((prev) => !prev)}
+              className='absolute bottom-6 right-6 z-1000 w-14'/>
+          ) : (
+            !isOpen && (
+            <AddButton
+              isPlacing={isPlacing}
+              onTogglePlacement={() => setIsPlacing((prev) => !prev)}/>
+            )
+          )}
+
+          {/* Crosshairs when placing a piano marker */}
           {isPlacing && (
             <PlacementOverlay
               onCancel={() => setIsPlacing(false)}
@@ -100,6 +104,8 @@ export function MapCenter({
             />
           )}
           <ResizeOnPlacement isPlacing={isPlacing} />
+
+          {/* Actual Leaflet map tiles */}
           <TileLayer
             url={
               isLight
@@ -108,7 +114,8 @@ export function MapCenter({
             }
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           />
-          {/* Render Piano Markers dynamically */}
+
+          {/* Piano markers rendered dynamically */}
           {pianos.map((piano) => (
             <Marker key={piano.id} position={piano.location}>
               <Popup
@@ -137,6 +144,8 @@ export function MapCenter({
               </Popup>
             </Marker>
           ))}
+
+          {/* Piano side panel */}
           <AnimatePresence>
             { selectedPiano && (
               <PianoPanel
