@@ -89,11 +89,9 @@ export function MapCenter({
               onCancel={() => setIsPlacing((prev) => !prev)}
               className='absolute bottom-6 right-6 z-1000 w-14'/>
           ) : (
-            !isOpen && (
             <AddButton
               isPlacing={isPlacing}
               onTogglePlacement={() => setIsPlacing((prev) => !prev)}/>
-            )
           )}
 
           {/* Crosshairs when placing a piano marker */}
